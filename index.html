@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2029 Music Producer Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+</head>
+<body>
+<header class="transport">
+  <div class="wrap">
+    <div class="brand">
+      <span class="rec" aria-hidden="true"></span>
+      <h1>2029 MUSIC PRODUCER ROADMAP<small>실용음악과 작곡·프로듀싱 입시 세션</small></h1>
+    </div>
+    <div class="lcd" role="timer" aria-label="수시 원서접수까지 남은 시간">
+      <div class="cell"><span class="v" id="dd">D-000</span><span class="k">DAYS</span></div>
+      <span class="sep">:</span>
+      <div class="cell"><span class="v" id="hh">00</span><span class="k">HRS</span></div>
+      <span class="sep">:</span>
+      <div class="cell"><span class="v" id="mm">00</span><span class="k">MIN</span></div>
+    </div>
+    <div class="lcd-cap">2029 수시 원서접수<br>2028.09.08 기준 예상일</div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="dad" aria-live="polite">
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div><b>FROM DAD · TODAY</b><span id="dadMsg">완벽한 곡 한 개보다, 끝낸 곡 열 개가 너를 키운다. 오늘도 한 마디만 더.</span></div>
+    </div>
+    <div>
+      <h2>비트를 넘어서, <em>곡을 설계하는</em> 프로듀서로.</h2>
+      <p>대학 14곳의 전공과 실기 체크포인트, 영역별 커리큘럼과 자가진단, 입시 칼럼, 고1부터 고3까지의 체크리스트, 공부 툴킷을 한 페이지에 모았어. 매일 열어서 체크리스트 하나씩 지워 나가면 돼.</p>
+    </div>
+    <div class="keydates" id="keydates"></div>
+  </div>
+
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="섹션">
+      <button class="tab" role="tab" id="tab-schools" data-view="schools" style="--tc:var(--t-uni)"><span class="n">TRK 01</span><span class="l">대학 탐색기</span></button>
+      <button class="tab" role="tab" id="tab-curriculum" data-view="curriculum" style="--tc:var(--t-cur)"><span class="n">TRK 02</span><span class="l">커리큘럼 &amp; 자가진단</span></button>
+      <button class="tab" role="tab" id="tab-column" data-view="column" style="--tc:var(--t-col)"><span class="n">TRK 03</span><span class="l">입시 칼럼</span></button>
+      <button class="tab" role="tab" id="tab-roadmap" data-view="roadmap" style="--tc:var(--t-road)"><span class="n">TRK 04</span><span class="l">로드맵 &amp; 체크리스트</span></button>
+      <button class="tab" role="tab" id="tab-toolkit" data-view="toolkit" style="--tc:var(--t-kit)"><span class="n">TRK 05</span><span class="l">장비 &amp; 공부 툴킷</span></button>
+    </nav>
+  </div>
+
+  <!-- TAB 1 -->
+  <section class="view wrap" id="view-schools" role="tabpanel" aria-labelledby="tab-schools">
+    <div class="view-head">
+      <div><div class="eyebrow">Track 01 · University Browser</div><h2>대학 탐색기</h2></div>
+    </div>
+    <p class="note"><b>읽기 전에:</b> 실기 비중과 과제는 최근 몇 년 모집요강의 경향이야. 2029학년도 확정 내용은 2027년 4월 말(대입전형 시행계획)과 2028년 5월(모집요강)에 나오니까 그때 꼭 공식 자료로 다시 확인하자.</p>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="학제 필터">
+        <button data-f="all" aria-pressed="true">전체</button>
+        <button data-f="short" aria-pressed="false">2·3년제</button>
+        <button data-f="four" aria-pressed="false">4년제</button>
+      </div>
+      <button class="toggle" id="prodToggle" aria-pressed="false"><span class="led" aria-hidden="true"></span>미디·프로덕션 특화</button>
+      <span class="count mono" id="schoolCount"></span>
+    </div>
+    <div class="grid" id="schoolGrid"></div>
+
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>실기 과제 유형</th><th>내용</th><th>주로 보는 곳</th></tr></thead>
+        <tbody id="examTable"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">대안 경로: 서울종합예술실용학교 같은 <b>학점은행제 기관</b>은 수능·내신 없이 실기와 면접으로 뽑아. 학위는 학점은행제로 나와. 정규 대학이 막혔을 때의 보험 카드로만 생각하자.</p>
+  </section>
+
+  <!-- TAB 2: CURRICULUM -->
+  <section class="view wrap" id="view-curriculum" role="tabpanel" aria-labelledby="tab-curriculum" hidden>
+    <div class="view-head">
+      <div><div class="eyebrow">Track 02 · Curriculum &amp; Self-check</div><h2>학습 커리큘럼 &amp; 자가진단</h2></div>
+      <span class="sync" data-sync><span class="led"></span><span data-sync-txt>이 기기에 저장됨</span></span>
+    </div>
+    <p class="note">할 수 있는 항목에 체크하면 레벨이 올라가. <b>레벨 계산:</b> Lv1부터 순서대로 모든 항목을 체크한 마지막 단계가 지금 레벨이야. 흰 줄은 지금 시기에 도달해 있어야 할 레벨이야.</p>
+    <div class="mixer" id="mixer" role="group" aria-label="영역 선택"></div>
+    <div id="areaView"></div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="view wrap" id="view-column" role="tabpanel" aria-labelledby="tab-column" hidden>
+    <div class="view-head"><div><div class="eyebrow">Track 03 · Column</div><h2>입시 칼럼</h2></div></div>
+    <div class="blog">
+      <div class="toc" id="toc"></div>
+      <article class="post" id="post"></article>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="view wrap" id="view-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden>
+    <div class="view-head"><div><div class="eyebrow">Track 04 · Arrangement</div><h2>고1~고3 로드맵 &amp; 체크리스트</h2></div></div>
+    <div class="master">
+      <div class="master-top">
+        <div><div class="eyebrow">Master Progress</div><div class="pct" id="pct">0%<small>0 / 0</small></div></div>
+        <div style="display:grid;gap:6px;justify-items:end">
+          <span class="sync" data-sync><span class="led"></span><span data-sync-txt>이 기기에 저장됨</span></span>
+          <div id="resetBox"><button class="reset" id="resetBtn">체크 전체 초기화</button></div>
+        </div>
+      </div>
+      <div class="vu" aria-hidden="true"><i id="vu" style="width:0"></i></div>
+    </div>
+    <div class="phases" id="phases"></div>
+
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>시기</th><th>스케치</th><th>완곡</th><th>포인트</th></tr></thead>
+        <tbody>
+          <tr><td>고1 겨울</td><td class="mono">10개</td><td class="mono">0~1</td><td>양으로 감 잡기</td></tr>
+          <tr><td>고2 1학기</td><td class="mono">누적 20</td><td class="mono">3</td><td>구성과 완성도</td></tr>
+          <tr><td>고2 2학기</td><td class="mono">누적 30+</td><td class="mono">8~10</td><td>장르 다양화, 악보화</td></tr>
+          <tr><td>고3 여름</td><td class="mono">-</td><td class="mono">5 → 2~3</td><td>대학별 맞춤 최종곡</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="view wrap" id="view-toolkit" role="tabpanel" aria-labelledby="tab-toolkit" hidden>
+    <div class="view-head"><div><div class="eyebrow">Track 05 · Plugins &amp; Study</div><h2>장비 &amp; 공부 툴킷</h2></div></div>
+    <div class="kit">
+      <div class="kit-block wide">
+        <h3>추천 DAW: 하나만 골라서 깊게</h3>
+        <p>입시에서는 툴 종류보다 결과물이 중요해. 메인 하나를 정하고 최소 1년은 바꾸지 말자.</p>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>DAW</th><th>잘 맞는 스타일</th><th>장점</th><th>주의할 점</th></tr></thead>
+            <tbody id="dawTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kit-block">
+        <h3>기본 장비 체크</h3>
+        <p>비싼 장비보다 정확하게 들리는 환경이 먼저야.</p>
+        <ul id="gearList"></ul>
+      </div>
+
+      <div class="kit-block">
+        <h3>무료로 쓸 수 있는 도구</h3>
+        <ul>
+          <li><b>MuseScore</b>: 리드시트, 악보 제출용</li>
+          <li><b>Youlean Loudness Meter (무료판)</b>: LUFS 측정</li>
+          <li><b>청음 앱</b>: 코드 퀄리티, 인터벌 훈련 (예: Functional Ear Trainer, Tenuto 같은 앱)</li>
+          <li><b>Tunebat 같은 키·BPM 검색 사이트</b>: 레퍼런스 곡 키·BPM 확인</li>
+          <li><b>메트로놈 앱</b>: 건반 연습 템포 관리</li>
+        </ul>
+      </div>
+
+      <div class="kit-block wide">
+        <h3>입시 필수 화성학 로드맵</h3>
+        <p>위에서부터 순서대로. 각 단계는 "이론 이해 → 건반으로 12키 연주 → 자작곡에 써 보기"까지가 한 세트야.</p>
+        <div class="steps" id="harmonySteps"></div>
+      </div>
+
+      <div class="kit-block">
+        <h3>청음 공부법 (하루 10~15분)</h3>
+        <div class="steps">
+          <div class="step"><div><b>인터벌</b>: 장3도와 단3도, 완전4도와 5도부터. 노래 첫 음정과 연결해서 외우기.</div></div>
+          <div class="step"><div><b>코드 퀄리티</b>: maj7, m7, 7, m7b5를 소리로 구별하기.</div></div>
+          <div class="step"><div><b>베이스 라인 받아쓰기</b>: 좋아하는 곡의 베이스만 따라 쳐 보기. 근음이 들리면 진행이 들려.</div></div>
+          <div class="step"><div><b>진행 받아쓰기</b>: I–vi–IV–V, ii–V–I 같은 기본 진행을 듣고 로마 숫자로 적기.</div></div>
+          <div class="step"><div><b>멜로디 받아쓰기</b>: 4마디 멜로디를 듣고 피아노롤이나 악보로 옮기기.</div></div>
+        </div>
+      </div>
+
+      <div class="kit-block">
+        <h3>건반 루틴 (30분)</h3>
+        <div class="steps">
+          <div class="step"><div><b>5분</b>: 오늘의 키 스케일 (양손)</div></div>
+          <div class="step"><div><b>10분</b>: 그 키의 다이아토닉 7화음 + II–V–I 보이싱</div></div>
+          <div class="step"><div><b>10분</b>: 카피한 곡 코드 진행 연주</div></div>
+          <div class="step"><div><b>5분</b>: 자작곡 코드를 손으로 쳐서 녹음</div></div>
+        </div>
+      </div>
+
+      <div class="kit-block wide">
+        <h3>레퍼런스 분석법</h3>
+        <p>한 곡을 분석할 때 아래 양식을 그대로 채워. 10곡이 쌓이면 너만의 작곡 공식이 보이기 시작해.</p>
+        <pre class="template" id="refTemplate">곡명 / 아티스트 / 프로듀서:
+키 · BPM · 박자:
+구성 (예: Intro 4 - Verse 16 - Hook 8 - Verse 16 - Hook 8 - Bridge 8 - Hook 8):
+섹션별 코드 진행 (로마 숫자로):
+  Verse:
+  Hook:
+훅 멜로디 특징 (음역, 반복, 리듬):
+드럼 패턴 (킥·스네어 위치, 하이햇 리듬):
+베이스/808 처리 (킥과 어떻게 나눴나):
+사운드 레이어 (어떤 악기가 언제 들어오고 빠지나):
+믹스 메모 (보컬 위치, 스테레오 폭, 저역 양):
+훔쳐 올 아이디어 1개:</pre>
+        <button class="copy" id="copyBtn">양식 복사</button>
+        <span class="mono" id="copyMsg" style="font-size:12px;color:var(--muted);margin-left:8px"></span>
+      </div>
+
+      <div class="kit-block wide">
+        <h3>믹싱 최소 체크리스트 (제출 전 매번)</h3>
+        <ul>
+          <li>레퍼런스 곡 2개와 <b>같은 볼륨</b>으로 맞춰 번갈아 듣기</li>
+          <li>킥과 808: 사이드체인이나 EQ로 주파수 역할 나누기</li>
+          <li>훅 멜로디나 보컬이 다른 소리에 묻히지 않는지 확인</li>
+          <li>마스터는 과하게 누르지 않기 (대략 -10~-12 LUFS 근처가 무난)</li>
+          <li>모노로 들어서 소리가 사라지는 악기 없는지 확인</li>
+          <li>헤드폰, 스피커, 휴대폰 스피커 세 곳에서 들어 보기</li>
+          <li>파일 포맷, 길이, 파일명을 대학 요구사항대로 맞추기</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">입시 정보는 최근 경향을 바탕으로 정리했고 매년 바뀔 수 있어. 최종 확인은 각 대학 입학처 모집요강과 대입정보포털 어디가(adiga.kr)에서 하자.</div></footer>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="m-head">
+    <div><div class="eyebrow" id="mTier"></div><h3 id="mTitle"></h3></div>
+    <button class="x" id="mClose" aria-label="닫기">×</button>
+  </div>
+  <div class="m-body" id="mBody"></div>
+</dialog>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
